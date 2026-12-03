@@ -1,45 +1,129 @@
 # Beyond Inflated F1
 
-## Research artifact
+Research artifact accompanying a study of protocol leakage, shortcut learning and evaluation optimism in machine-learning intrusion detection for encrypted traffic. This study audits evaluation validity rather than proposing a new detector.
 
-This repository accompanies a research manuscript investigating
-data leakage, shortcut learning, and evaluation validity in
-machine learning-based intrusion detection for encrypted traffic.
+**Authors:** Edson Barbosa de Souza, Paulo César Pellanda and Ronaldo Moreira Salles.
 
-## Authors
+**Status:** Private research repository under preparation. The final supplementary document, licensing terms and archived DOI are pending. This README documents the recorded campaigns; an independent end-to-end reproduction has not yet been established.
 
-- Edson Barbosa de Souza
-- Paulo César Pellanda
-- Ronaldo Moreira Salles
+## 1. Experimental scope
 
-## Experimental campaign
+The main campaign crosses 20 scenarios (including the synthetic control), five classifier families (logistic regression, random forest, XGBoost, MLP and CNN), eight pipelines and 30 repetitions (seeds 42–71). The complementary campaigns use the three classical families.
 
-| Campaign | Model fits |
-|---|---:|
-| Main experimental campaign | 24,000 |
-| Block S: Shortcut-feature ablation | 27,900 |
-| Block M: Behavioural-feature ablation | 1,440 |
-| Block P: Grouped permutation reliance | 1,620 |
-| **Total** | **54,960** |
+| Campaign | Design | Model fits |
+|---|---|---:|
+| Main | 20 × 5 × 8 × 30 | 24,000 |
+| S: shortcut-feature ablation | 62 arms × 3 × 5 pipelines × 30 | 27,900 |
+| M: behavioural-feature ablation | 8 arms × 3 × 2 pipelines × 30 | 1,440 |
+| P: grouped permutation reliance | 24 configurations × 2 pipelines × 30, plus 6 × 30 | 1,620 |
+| Total | Definitive campaigns, excluding pilot runs | 54,960 |
 
-## Repository structure
+The P campaign uses five permutations per group, scope and seed; these evaluations do not represent additional model fits. Repetitions are not independent datasets.
 
-- `src/`: Experimental source code.
-- `results/`: Audited experimental results.
-- `reporting/`: Reporting and table-generation materials.
-- `reproducibility/`: Environment records, checksums and audits.
+Main pipelines: `B`, `B+PREP`, `B+SMOTE`, `B+ROWSPLIT`, `A`, `B+ID`, `A+ID` and `ID-ONLY`. See the historical [main README](reproducibility/main/README_original.md) for their definitions and the frozen experiment source for implementation details. That README describes an earlier project state and should not be mistaken for the final campaign invocation.
 
-## Supplementary material
+## 2. Repository layout
 
-The supplementary material will be added in a subsequent update.
+- `src/main/`: seven historically verified Python scripts.
+- `src/complementary/original/`: original complementary scripts.
+- `src/complementary/revised/`: revised scripts, including the expanded block-P executor.
+- `results/main/`: frozen main campaign archive.
+- `results/complementary/`: frozen complementary archive, including pilot and definitive runs; use `block_S`, `block_M` and `block_P_v2` for the definitive results.
+- `reporting/`: frozen reporting archive and separately accessible reporting scripts. The revised `reporting/scripts/make_paper_tables.py` differs from `src/main/make_paper_tables.py`; preserve both.
+- `reproducibility/`: historical environment, invocation and audit records.
+- `reproduce_main.py`: a new convenience launcher that replays the recorded argument vectors with a user-defined data root. It is not part of the original experiment code.
+- `requirements-research.txt`: candidate direct research dependencies, not a tested lockfile.
 
-## Reproducibility
+The final supplementary material will be added separately. **Private archive caveat:** the main frozen archive also contains an earlier manuscript and supplement under `paper/`. It is retained unchanged for provenance in the private repository; a curated public release must exclude these drafts if they are not intended for distribution. Do not edit the frozen archive or claim that an altered archive has its original SHA-256. Removing a file from a new commit does not remove it from Git history.
 
-Detailed dataset acquisition and execution instructions
-will be provided before the public release.
+## 3. Verify the frozen archives
 
-## Availability
+Run from the repository root with Python 3.10 or later. The following check is read-only and does not train models.
 
-This repository is currently private and under preparation.
-The public release, software license, citation metadata
-and archived DOI will be provided when finalized.
+```python
+import hashlib
+from pathlib import Path
+import zipfile
+
+# Check the three definitive archive bytes and ZIP member integrity.
+archives = {
+    'results/main/FINAL_RESULTS_20261202_124936.zip':
+        '7ea8d21d34bc9f301a48ea6fb0b225c2c04c9334f2482986461e28d8937b4267',
+    'reporting/FINAL_REPORTING_20261202_141548.zip':
+        '95eda4c68be1f4b8ce1dfadf309f0662c6de3048fc39a6b80f772e9ba3a3e681',
+    'results/complementary/COMPLEMENTARY_FINAL_20261203_180348.zip':
+        '0607ca738a3c3dac309674a917f4ad8a5719a2dc2e4f99e2137ed643a31d76ac',
+}
+for name, expected in archives.items():
+    path = Path(name)
+    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    if actual != expected:
+        raise RuntimeError(f'SHA-256 mismatch: {path}')
+    with zipfile.ZipFile(path) as archive:
+        if archive.testzip() is not None:
+            raise RuntimeError(f'ZIP integrity failure: {path}')
+    print(f'PASS: {path}')
+```
+
+## 4. Environment and data acquisition
+
+The historical interpreter is Python 3.10.16. The complete historical environment is retained in `reproducibility/main/environment.yml` and `requirements_frozen.txt` in that directory. The latter describes the shared research environment, including packages not used by these experiments. `requirements-research.txt` records candidate direct dependencies from the code and that environment; verify them in an isolated environment before training. The neural invocation used `--device cuda`; PyTorch 2.7.1 and CUDA 12.6 runtime packages are recorded. A compatible GPU driver and PyTorch build are required. Do not interpret an arbitrary CPU-only installation as a reproduction of the historical GPU execution.
+
+Acquire the original datasets from their respective distributors under their applicable terms. Raw/prepared datasets are not distributed by this repository. The following layout follows the recorded invocation, with a configurable parent data directory:
+
+| Dataset | Required relative input paths |
+|---|---|
+| CIC-PQC_OAV | `CIC-PQC_OAV/ml_features_and_labels.csv`, `CIC-PQC_OAV/scenario_manifest.csv` |
+| TQH-C2 v1.2.0 | `TQH-C2 v1.2.0/features/features/` (A, B, C cells), `TQH-C2 v1.2.0/features/features_D/` (D cells); 48 Parquet files explicitly listed in the historical invocation |
+| BCCC-UDP-QUIC-IDS-2025 | `BCCC-UDP-QUIC-IDS-2025/CSVs/udp_multiclass.csv`, `BCCC-UDP-QUIC-IDS-2025/CSVs/quic_multiclass.csv` |
+| CIRA-CIC-DoHBrw-2020 | `CIRA-CIC-DoHBrw-2020/CSVs/Total_CSVs/l2-benign.csv`, `.../l2-malicious.csv` |
+| HIKARI-2021 | `HIKARI-2021/ALLFLOWMETER_HIKARI2021.csv` |
+| Synthetic control | Generated by the frozen experiment; no external dataset needed |
+
+The TQH-C2 directory name above is the recorded local path, not independent verification of the release metadata. Check the actual release and file identity. The historical commands use HIKARI preparation `--sample-fraction 0.25 --group-rows 100` and `doh_strat=--cap-per-family 50000 --stratify-cols resolver`. The exact source paths and options are preserved in `reproducibility/main/invocation_02/experiment_argv.txt` and `invocation_03/experiment_argv.txt`. Prepared data hashes in result summaries are the comparison target; file names alone are insufficient to establish input identity.
+
+## 5. Main campaign: portable replay
+
+The launcher verifies the seven source hashes, copies the frozen scripts into an independent workspace and maps the recorded input paths to a user-specified dataset root. It preserves all other historical options, including 30 runs, full design, shift tests, 24 threads, and the original device options. It uses the current Python interpreter. Run in a clean workspace that is not the repository, the original campaign or the dataset directory.
+
+For example (replace the paths with your own):
+
+```bash
+python reproduce_main.py --datasets /path/to/datasets --workspace /path/to/new-work --phase classical
+python reproduce_main.py --datasets /path/to/datasets --workspace /path/to/new-work --phase neural
+```
+
+These are dry runs by default: no experiment is started. They copy verified source files into the workspace and print the campaign commands. For actual reproduction, use `--execute` on the classical invocation, then on the neural invocation in the same workspace. The historical `--skip-existing` is preserved; use a fresh workspace for a new independent reproduction and do not mix unverified results. Generated `prepared/`, `results/` and historical reporting outputs are outside the repository. Check the prepared hashes against the historical summaries before interpreting score differences. The launcher has not been tested with the full datasets or GPU in an independent environment.
+
+The frozen `verify_experiment.py` and `verify_adapters.py` provide original verification routines; run them in an isolated workspace with the dependencies installed. They are not substitutes for comparing a complete rerun against the archived records.
+
+## 6. Complementary campaigns
+
+Use the completed main workspace (frozen experiment, prepared data and results). Keep complementary output in a separate directory. From the repository root, define `C` as the path to the main replay workspace, `X` as a fresh complementary workspace and `P` as the absolute path to `src/complementary/revised`. The following commands use the expanded definitive scope rather than the defaults of the historical complementary guide.
+
+```bash
+python "$P/feature_ablation.py" plan --root "$C" --out "$X/block_S" --blocks S --benchmarks synthetic tqhc2_loto_A tqhc2_loto_C doh doh_loro_adguard doh_loro_cloudflare hikari pqc_shift
+python "$P/feature_ablation.py" run --root "$C" --out "$X/block_S" --blocks S --models logreg rf xgb --runs 30 --threads 24 --dry-run
+python "$P/feature_ablation.py" plan --root "$C" --out "$X/block_M" --blocks M --benchmarks bccc_quic pqc_shift
+python "$P/feature_ablation.py" run --root "$C" --out "$X/block_M" --blocks M --models logreg rf xgb --runs 30 --threads 24 --dry-run
+```
+
+Verify 62 and 8 arms, respectively, against the archived `block_S/plan.json` and `block_M/plan.json`. After checking the plans, remove `--dry-run` to execute and use `summarise --root "$C" --out "$X/block_S" --blocks S` (and the corresponding M command) with `feature_ablation.py` to generate the paired contrasts. The historical complementary README omits Cloudflare in the default S list; it is explicitly included here.
+
+For block P, use the expanded executor, which includes Cloudflare and 30 configurations:
+
+```bash
+python "$P/run_block_p_extended.py" --root "$C" --out "$X/block_P_v2" --repeats 5 --dry-run
+```
+
+After checking the plan, remove `--dry-run` to execute all recorded seeds. Do not use the original 27-configuration executor as the definitive campaign. Preserve the original manifest: its historical script-hash field includes `run_block_p.py` rather than the expanded executor; the latter is preserved and byte-verified against the definitive archive.
+
+Block P measures fitted-model reliance, not the effect of training a new model after removing a feature. The reconciled threshold/rank ties are numerical fidelity checks and do not prove structural identity of refitted models. Grouped permutation may break dependencies and is not a causal intervention. See the definitive manifest and audits for the accepted exceptions.
+
+## 7. Reporting without retraining
+
+The archived results and reporting diagnostics allow inspection without executing the training campaigns. Extract the archives into separate scratch directories, not over the repository or existing campaign. The revised table generator accepts `--results`, `--out`, `--diagnostics` and `--holm-scope`. For the main cross-grid reporting, point `--results` to the extracted main archive's `results/` and `--diagnostics` to the reporting archive's `diagnostics/`; use `--holm-scope benchmark` and a new output directory. Keep the historical and revised reporting implementations distinct. The additional JISA complementary-table generator and final supplementary LaTeX will be added after review.
+
+## 8. Provenance and limitations
+
+The three definitive archive SHA-256 hashes were checked on the campaign VM. Seven main scripts matched the recorded historical hashes and committed Git bytes. Ten complementary scripts matched the definitive archive and committed bytes; four recorded block-P script hashes also matched. These checks establish byte-level provenance for the inspected artifacts, not independent reproducibility or absence of all sensitive information. The historical README is preserved separately, unchanged. A public release requires review of archive contents, historical logs, paths, data redistribution rights, institutional approval and Git history. No software license or DOI is asserted at this stage.

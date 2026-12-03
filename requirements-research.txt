@@ -1,0 +1,12 @@
+# Candidate direct dependencies derived from source imports and the frozen environment.
+# Not a tested lockfile. PyTorch/CUDA compatibility must be checked separately.
+numpy==2.1.3
+pandas==2.3.1
+scipy==1.15.2
+scikit-learn==1.6.1
+imbalanced-learn==0.13.0
+xgboost==3.2.0
+torch==2.7.1
+matplotlib==3.10.3
+pyarrow==25.0.1
+threadpoolctl==3.6.0
