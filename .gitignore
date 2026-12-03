@@ -1,0 +1,60 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Credentials and sensitive configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+.ssh/
+
+# Raw and prepared datasets
+datasets/
+raw_data/
+prepared/
+*.pcap
+*.pcapng
+
+# Serialized models
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.ckpt
+
+# LaTeX temporary files
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+
+# Temporary experimental files
+*.tmp
+*.partial.csv
+*.running.csv
+*.running.txt
+nohup.out
+
+# Backup files
+*.backup
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
