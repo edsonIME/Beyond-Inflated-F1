@@ -1,0 +1,32 @@
+{
+    "python_executable": "/home/utilizador/.conda/envs/Doutorado-env/bin/python",
+    "archive_sha256": "03a30484d8e7482321d144e53d0dda0326ddb6f19c79c88490facb531674839f",
+    "engine_sha256": "b199492f53872d26d1821f9f08a19f52f659b03a9c3b02a4b3a4c55a4b8b8eed",
+    "script_hashes": {
+        "COMPLEMENTARY_CAMPAIGN.md": "2fb8b06ab066f8b8faa8ca964d002f175de705d53d88a40b1a42c699227cb690",
+        "check_reliance.py": "3a02e7a7ac14ff0f7c4f5c12fe46134daafa18b305cb5284011a7ecceb70b972",
+        "feature_ablation.py": "70ad79ca14fe91b3035e1e3305e190e7e51f24f58cf971f4234e2c2a324fa5f3"
+    },
+    "original_environment": {
+        "python": "3.10.16",
+        "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+        "device": "cuda",
+        "deterministic": true,
+        "numpy": "2.1.3",
+        "pandas": "2.3.1",
+        "torch": "2.7.1+cu126",
+        "scikit-learn": "1.6.1",
+        "xgboost": "3.2.0"
+    },
+    "current_environment": {
+        "numpy": "2.1.3",
+        "pandas": "2.3.1",
+        "scikit-learn": "1.6.1",
+        "xgboost": "3.2.0",
+        "torch": "2.7.1",
+        "python": "3.10.16"
+    },
+    "environment_mismatches": [
+        "torch: expected 2.7.1+cu126, found 2.7.1"
+    ]
+}

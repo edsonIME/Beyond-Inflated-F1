@@ -1,0 +1,3 @@
+               total       usada       livre    compart.  buff/cache  disponível
+Mem.:          196Gi       7,7Gi       187Gi       206Mi       3,0Gi       188Gi
+Swap:          4,0Gi          0B       4,0Gi

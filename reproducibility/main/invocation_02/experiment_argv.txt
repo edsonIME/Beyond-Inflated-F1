@@ -1,0 +1,28 @@
+python
+-u
+run_all.py
+--models
+logreg
+xgb
+rf
+--shift-tests
+--skip-existing
+--runs
+30
+--design
+full
+--device
+auto
+--threads
+24
+--input
+pqc=/home/utilizador/Doutorado/datasets/CIC-PQC_OAV/ml_features_and_labels.csv,/home/utilizador/Doutorado/datasets/CIC-PQC_OAV/scenario_manifest.csv
+tqhc2=/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i1800_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i1800_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i1800_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i300_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i300_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i300_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i30_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i30_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i30_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i3600_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i3600_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/A_i3600_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i1800_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i1800_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i1800_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i300_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i300_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i300_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i30_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i30_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i30_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i3600_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i3600_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/B_i3600_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i1800_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i1800_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i1800_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i300_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i300_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i300_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i30_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i30_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i30_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i3600_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i3600_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features/C_i3600_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i1800_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i1800_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i1800_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i300_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i300_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i300_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i30_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i30_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i30_j70.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i3600_j0.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i3600_j30.parquet,/home/utilizador/Doutorado/datasets/TQH-C2 v1.2.0/features/features_D/D_i3600_j70.parquet
+bccc_udp=/home/utilizador/Doutorado/datasets/BCCC-UDP-QUIC-IDS-2025/CSVs/udp_multiclass.csv
+bccc_quic=/home/utilizador/Doutorado/datasets/BCCC-UDP-QUIC-IDS-2025/CSVs/quic_multiclass.csv
+doh=/home/utilizador/Doutorado/datasets/CIRA-CIC-DoHBrw-2020/CSVs/Total_CSVs/l2-benign.csv,/home/utilizador/Doutorado/datasets/CIRA-CIC-DoHBrw-2020/CSVs/Total_CSVs/l2-malicious.csv
+doh_strat=/home/utilizador/Doutorado/datasets/CIRA-CIC-DoHBrw-2020/CSVs/Total_CSVs/l2-benign.csv,/home/utilizador/Doutorado/datasets/CIRA-CIC-DoHBrw-2020/CSVs/Total_CSVs/l2-malicious.csv
+hikari=/home/utilizador/Doutorado/datasets/HIKARI-2021/ALLFLOWMETER_HIKARI2021.csv
+--prepare-args
+hikari=--sample-fraction 0.25 --group-rows 100
+doh_strat=--cap-per-family 50000 --stratify-cols resolver

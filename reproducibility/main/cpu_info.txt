@@ -1,0 +1,43 @@
+Arquitetura:                               x86_64
+Modo(s) operacional da CPU:                32-bit, 64-bit
+Tamanhos de endereço:                      46 bits physical, 48 bits virtual
+Ordem dos bytes:                           Little Endian
+CPU(s):                                    24
+Lista de CPU(s) on-line:                   0-23
+ID de fornecedor:                          GenuineIntel
+Nome do modelo:                            Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+Família da CPU:                            6
+Modelo:                                    85
+Thread(s) per núcleo:                      1
+Núcleo(s) por soquete:                     2
+Soquete(s):                                12
+Step:                                      7
+BogoMIPS:                                  4190,26
+Opções:                                    fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush acpi mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm rep_good nopl cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault intel_ppin ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves pku ospke md_clear flush_l1d arch_capabilities
+Fabricante do hipervisor:                  Xen
+Tipo de virtualização:                     completo
+cache de L1d:                              768 KiB (24 instâncias)
+cache de L1i:                              768 KiB (24 instâncias)
+cache de L2:                               24 MiB (24 instâncias)
+cache de L3:                               660 MiB (24 instâncias)
+Nó(s) de NUMA:                             1
+CPU(s) de nó0 NUMA:                        0-23
+Vulnerabilidade Gather data sampling:      Not affected
+Vulnerabilidade Ghostwrite:                Not affected
+Vulnerabilidade Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerabilidade Itlb multihit:             KVM: Mitigation: VMX unsupported
+Vulnerabilidade L1tf:                      Not affected
+Vulnerabilidade Mds:                       Not affected
+Vulnerabilidade Meltdown:                  Not affected
+Vulnerabilidade Mmio stale data:           Mitigation; Clear CPU buffers; SMT Host state unknown
+Vulnerabilidade Old microcode:             Not affected
+Vulnerabilidade Reg file data sampling:    Not affected
+Vulnerabilidade Retbleed:                  Mitigation; Enhanced IBRS
+Vulnerabilidade Spec rstack overflow:      Not affected
+Vulnerabilidade Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerabilidade Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerabilidade Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerabilidade Srbds:                     Not affected
+Vulnerabilidade Tsa:                       Not affected
+Vulnerabilidade Tsx async abort:           Not affected
+Vulnerabilidade Vmscape:                   Not affected

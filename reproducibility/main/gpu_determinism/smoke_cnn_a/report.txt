@@ -1,0 +1,101 @@
+WARNING: no --csv given; using the SYNTHETIC fallback. Its results demonstrate the mechanism only.
+Dataset: 23783 flows, 3000 sessions (436 with attacks), attack fraction 0.140; session = column 'session_id'
+Behavioural features (20): flow_duration, fwd_packets, bwd_packets, fwd_bytes, bwd_bytes, pkt_len_mean, pkt_len_std, iat_mean, iat_std, flow_bytes_per_s, flow_pkts_per_s, bwd_fwd_bytes_ratio, tls_is_v13, tls_alpn_h2, tls_client_hello_len, tls_n_cipher_suites, tls_n_extensions, tls_handshake_duration, tls_record_len_mean, tls_record_len_std
+Shortcut-candidate features (11): src_ip_octet1, src_ip_octet2, src_ip_octet3, src_ip_octet4, dst_ip_octet1, dst_ip_octet2, dst_ip_octet3, dst_ip_octet4, src_port, dst_port, timestamp
+External capture: 12107 flows, attack fraction 0.155
+Classifier: cnn (1-D convolutional network (learned feature extraction))
+Device: cuda; runs: 3; design: ab (A, B)
+[run 01/03 seed=42] A          rep=0.9623 real=0.8923 ext=0.7992 (Macro-F1) iters=  5
+[run 01/03 seed=42] B          rep=0.8323 real=0.8404 ext=0.8118 (Macro-F1) iters=  5
+[run 02/03 seed=43] A          rep=0.9623 real=0.9032 ext=0.8040 (Macro-F1) iters=  5
+[run 02/03 seed=43] B          rep=0.7824 real=0.7833 ext=0.7957 (Macro-F1) iters=  5
+[run 03/03 seed=44] A          rep=0.9609 real=0.8916 ext=0.8051 (Macro-F1) iters=  5
+[run 03/03 seed=44] B          rep=0.8414 real=0.8391 ext=0.8182 (Macro-F1) iters=  5
+Elapsed: 25.7 s
+==============================================================================
+DATA SOURCE: SYNTHETIC HTTPS flows (fallback generator)
+CLASSIFIER: cnn = 1-D convolutional network (learned feature extraction)
+==============================================================================
+Reference prevalence pi0 = 0.1397 (attack share of the benchmark's original rows)
+  A: leakage-prone protocol: global preprocessing/SMOTE, row split
+  B: leakage-aware protocol (control)
+
+Macro-F1 by scope: mean ± sample std over 3 paired runs
+pipeline    reported (raw)    internal @pi0   real rows @pi0    external @pi0  
+A           0.9618 ± 0.0008  0.8985 ± 0.0082  0.8957 ± 0.0065  0.8028 ± 0.0032 
+B           0.8187 ± 0.0317  0.8209 ± 0.0326  0.8209 ± 0.0326  0.8086 ± 0.0116 
+
+Attack-class F1 by scope: mean ± sample std over 3 paired runs
+pipeline    reported (raw)    internal @pi0   real rows @pi0    external @pi0  
+A           0.9629 ± 0.0008  0.8308 ± 0.0130  0.8260 ± 0.0100  0.6648 ± 0.0051 
+B           0.6917 ± 0.0467  0.6967 ± 0.0482  0.6967 ± 0.0482  0.6706 ± 0.0170 
+reported: what the pipeline itself would publish; @pi0: F1 standardised to the reference prevalence.
+
+Macro-F1 optimism (reported - external) and its components: mean over runs
+pipeline         total       = prior shift   + synthetic    + residual   
+A           0.1591 ± 0.0037     +0.0633        +0.0028        +0.0930    
+B           0.0101 ± 0.0203     -0.0022        +0.0000        +0.0123    
+prior shift: reported - internal@pi0; synthetic: internal - real rows; residual: real rows - external.
+
+Measured contamination: mean over runs
+pipeline    test rows of  synthetic  synth. train  synth. test   hit rate on minority  
+           seen sessions  test rows  eval. parent train parent  real / clean / contam. 
+A              98.1%        42.2%       50.2%         91.3%     0.977 / 0.987 / 0.989  
+B               0.0%        0.0%         0.0%           -           0.749 / - / -      
+eval. parent: synthetic training rows interpolated from a validation/test row; train parent: synthetic test rows interpolated from a training row; clean/contam.: synthetic test rows without/with a training parent.
+
+Operating point at the fixed threshold and ranking quality (descriptive, not tested): mean over runs
+pipeline        real test rows              external          reported 
+                TPR     TNR   AUROC      TPR     TNR   AUROC    AUROC
+A             0.977   0.937   0.991    0.715   0.929   0.946    0.992
+B             0.749   0.933   0.955    0.667   0.947   0.944    0.955
+TPR/TNR: rates at p = 0.5 from which the standardised F1 is computed; AUROC does not depend on threshold or prevalence. Equal AUROC with different F1 = a different operating point, not a different ranking.
+
+Calibration at pi0 and the prior-corrected decision rule (descriptive): mean over runs
+pipeline                real test rows                              external                    rep.
+                ECE  ECE pc      F1   F1 pc  TNR pc      ECE  ECE pc      F1   F1 pc  TNR pc     ECE
+A             0.053   0.012   0.896   0.926   0.981    0.061   0.049   0.803   0.790   0.972   0.019
+B             0.047   0.049   0.821   0.803   0.979    0.045   0.059   0.809   0.759   0.989   0.048
+ECE: expected calibration error of the attack probability with rows weighted to pi0 (rep.: at the test partition's own class share); pc: after adding logit(pi0) - logit(training prior) = -1.818 (Pipeline B) to every logit; F1: Macro-F1 at pi0. Nothing is fitted on validation or test rows.
+Secondary, exploratory tests against Pipeline B with the prior-corrected rule (Macro-F1; Holm within these 2 tests):
+A          real pc   macro_f1   +0.1234 [+0.0789, +0.1680]     0.77    t  6.96e-03  1.39e-02  1.14e-02  higher*
+A          ext. pc   macro_f1   +0.0311 [-0.0322, +0.0944]     0.56    t  1.69e-01  1.69e-01  2.41e-01  n.s.
+
+NOTE: only 3 paired runs. With fewer than 6 pairs the Wilcoxon signed-rank test cannot reach p < 0.05 (two-sided) and the t-test has very little power: read the tests below as a smoke test, not as evidence.
+
+Primary analysis: Pipeline A against Pipeline B (alpha = 0.05, two-sided; difference = A - B)
+- reported F1 (raw, own test partition) | macro_f1
+    mean diff = +0.1431 (95% CI +0.0631 to +0.2231, Student t); higher in 3/3 runs
+    Shapiro-Wilk on differences: W = 0.8754, p = 0.3109 -> paired t-test: statistic = 7.6962, p = 0.0165
+    Cohen's dz = 4.44, rank-biserial r = 1.00; Holm-adjusted p = 0.0823; corrected resampled t-test: t = 6.004, p = 0.0266
+    conclusion: REJECT H0 (p < 0.05): the reported F1 is inflated relative to B; it does NOT survive both robustness checks.
+- reported F1 (raw, own test partition) | attack_f1
+    mean diff = +0.2712 (95% CI +0.1537 to +0.3888, Student t); higher in 3/3 runs
+    Shapiro-Wilk on differences: W = 0.9248, p = 0.4695 -> paired t-test: statistic = 9.9296, p = 0.00999
+    Cohen's dz = 5.73, rank-biserial r = 1.00; Holm-adjusted p = 0.0599; corrected resampled t-test: t = 7.747, p = 0.0163
+    conclusion: REJECT H0 (p < 0.05): the reported F1 is inflated relative to B; it does NOT survive both robustness checks.
+- optimism (reported minus external) | macro_f1
+    mean diff = +0.1490 (95% CI +0.0987 to +0.1992, Student t); higher in 3/3 runs
+    Shapiro-Wilk on differences: W = 0.9264, p = 0.4755 -> paired t-test: statistic = 12.7626, p = 0.00608
+    Cohen's dz = 7.37, rank-biserial r = 1.00; Holm-adjusted p = 0.0426; corrected resampled t-test: t = 9.957, p = 0.00994
+    conclusion: REJECT H0 (p < 0.05): the pipeline is more optimistic than B; it survives the Holm adjustment and the corrected test.
+- optimism (reported minus external) | attack_f1
+    mean diff = +0.2771 (95% CI +0.1973 to +0.3568, Student t); higher in 3/3 runs
+    Shapiro-Wilk on differences: W = 0.9795, p = 0.7253 -> paired t-test: statistic = 14.9402, p = 0.00445
+    Cohen's dz = 8.63, rank-biserial r = 1.00; Holm-adjusted p = 0.0356; corrected resampled t-test: t = 11.656, p = 0.00728
+    conclusion: REJECT H0 (p < 0.05): the pipeline is more optimistic than B; it survives the Holm adjustment and the corrected test.
+
+All paired tests against Pipeline B (8 tests in the Holm family; t = paired t-test, W = Wilcoxon signed-rank; SW p = Shapiro-Wilk p of the differences; corr. p = corrected resampled t-test)
+pipeline   quantity  metric         mean diff [95% CI]         SW p test         p    Holm p   corr. p  result
+A          reported  macro_f1   +0.1431 [+0.0631, +0.2231]     0.31    t  1.65e-02  8.23e-02  2.66e-02  higher
+A          reported  attack_f1  +0.2712 [+0.1537, +0.3888]     0.47    t  9.99e-03  5.99e-02  1.63e-02  higher
+A          real      macro_f1   +0.0748 [+0.0520, +0.1199]    0.014    W  2.50e-01  1.00e+00  1.23e-01  n.s.
+A          real      attack_f1  +0.1293 [+0.0943, +0.1964]    0.047    W  2.50e-01  1.00e+00  9.53e-02  n.s.
+A          external  macro_f1   -0.0058 [-0.0131, +0.0082]    0.037    W  5.00e-01  1.00e+00  5.84e-01  n.s.
+A          external  attack_f1  -0.0058 [-0.0155, +0.0127]    0.047    W  5.00e-01  1.00e+00  6.73e-01  n.s.
+A          optimism  macro_f1   +0.1490 [+0.0987, +0.1992]     0.48    t  6.08e-03  4.26e-02  9.94e-03  higher*
+A          optimism  attack_f1  +0.2771 [+0.1973, +0.3568]     0.73    t  4.45e-03  3.56e-02  7.28e-03  higher*
+result: sign of a significant difference; * = also significant after Holm adjustment and under the corrected test. AxID: protocol x shortcut interaction, (A+ID - B+ID) - (A - B).
+
+Caveats: (1) runs re-split one dataset, so p-values are conditional on this benchmark and, for the external scope, on one external capture; (2) A-type and B-type pipelines are scored on different internal test rows by design, which is why the external scope and the optimism are reported.
+(3) SYNTHETIC DATA: this run demonstrates the mechanism. Effect sizes depend on the generator's parameters and are not evidence about real traffic.
