@@ -27,16 +27,16 @@ Main pipelines: `B`, `B+PREP`, `B+SMOTE`, `B+ROWSPLIT`, `A`, `B+ID`, `A+ID` and 
 - `src/main/`: seven historically verified Python scripts.
 - `src/complementary/original/`: original complementary scripts.
 - `src/complementary/revised/`: revised scripts, including the expanded block-P executor.
-- `results/main/`: frozen main campaign archive.
+- `results/main/`: curated main campaign archive (historical archive with `paper/` excluded; all other member contents preserved).
 - `results/complementary/`: frozen complementary archive, including pilot and definitive runs; use `block_S`, `block_M` and `block_P_v2` for the definitive results.
 - `reporting/`: frozen reporting archive and separately accessible reporting scripts. The revised `reporting/scripts/make_paper_tables.py` differs from `src/main/make_paper_tables.py`; preserve both.
 - `reproducibility/`: historical environment, invocation and audit records.
 - `reproduce_main.py`: a new convenience launcher that replays the recorded argument vectors with a user-defined data root. It is not part of the original experiment code.
 - `requirements-research.txt`: candidate direct research dependencies, not a tested lockfile.
 
-The final supplementary material will be added separately. **Private archive caveat:** the main frozen archive also contains an earlier manuscript and supplement under `paper/`. It is retained unchanged for provenance in the private repository; a curated public release must exclude these drafts if they are not intended for distribution. Do not edit the frozen archive or claim that an altered archive has its original SHA-256. Removing a file from a new commit does not remove it from Git history.
+The final supplementary material will be added separately. The curated main archive excludes the historical `paper/` directory (1,014 entries) and retains all 358 other entries byte for byte, including all 100 run tables (24,000 records) and the original audit. The original archive `FINAL_RESULTS_20261202_124936.zip` is retained outside the repository on the campaign VM (SHA-256: `7ea8d21d34bc9f301a48ea6fb0b225c2c04c9334f2482986461e28d8937b4267`). The curated archive has its own checksum and is not the original ZIP. The historical audit describes the original campaign; it is not a new independent reproduction. Before public release, review Git history for the previously committed original archive and other restricted content.
 
-## 3. Verify the frozen archives
+## 3. Verify the distributed archives
 
 Run from the repository root with Python 3.10 or later. The following check is read-only and does not train models.
 
@@ -45,10 +45,10 @@ import hashlib
 from pathlib import Path
 import zipfile
 
-# Check the three definitive archive bytes and ZIP member integrity.
+# Check the distributed archive bytes and ZIP member integrity.
 archives = {
-    'results/main/FINAL_RESULTS_20261202_124936.zip':
-        '7ea8d21d34bc9f301a48ea6fb0b225c2c04c9334f2482986461e28d8937b4267',
+    'results/main/FINAL_RESULTS_20261202_124936_NO_PAPER.zip':
+        'c1898d2a458619a67363e7eaa0c2bf7e4563e1ef35d6af2201340d35c0fbcc1c',
     'reporting/FINAL_REPORTING_20261202_141548.zip':
         '95eda4c68be1f4b8ce1dfadf309f0662c6de3048fc39a6b80f772e9ba3a3e681',
     'results/complementary/COMPLEMENTARY_FINAL_20261203_180348.zip':
@@ -126,4 +126,4 @@ The archived results and reporting diagnostics allow inspection without executin
 
 ## 8. Provenance and limitations
 
-The three definitive archive SHA-256 hashes were checked on the campaign VM. Seven main scripts matched the recorded historical hashes and committed Git bytes. Ten complementary scripts matched the definitive archive and committed bytes; four recorded block-P script hashes also matched. These checks establish byte-level provenance for the inspected artifacts, not independent reproducibility or absence of all sensitive information. The historical README is preserved separately, unchanged. A public release requires review of archive contents, historical logs, paths, data redistribution rights, institutional approval and Git history. No software license or DOI is asserted at this stage.
+The original three definitive archive SHA-256 hashes were checked on the campaign VM. The curated main archive has a new SHA-256; its retained members were compared byte for byte with the original archive. Seven main scripts matched the recorded historical hashes and committed Git bytes. Ten complementary scripts matched the definitive archive and committed bytes; four recorded block-P script hashes also matched. These checks establish byte-level provenance for the inspected artifacts, not independent reproducibility or absence of all sensitive information. The historical README is preserved separately, unchanged. A public release requires review of archive contents, historical logs, paths, data redistribution rights, institutional approval and Git history. No software license or DOI is asserted at this stage.
