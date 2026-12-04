@@ -127,3 +127,16 @@ The archived results and reporting diagnostics allow inspection without executin
 ## 8. Provenance and limitations
 
 The original three definitive archive SHA-256 hashes were checked on the campaign VM. The curated main archive has a new SHA-256; its retained members were compared byte for byte with the original archive. Seven main scripts matched the recorded historical hashes and committed Git bytes. Ten complementary scripts matched the definitive archive and committed bytes; four recorded block-P script hashes also matched. These checks establish byte-level provenance for the inspected artifacts, not independent reproducibility or absence of all sensitive information. The historical README is preserved separately, unchanged. A public release requires review of archive contents, historical logs, paths, data redistribution rights, institutional approval and Git history. No software license or DOI is asserted at this stage.
+
+## License
+
+The original research software and associated software documentation
+are licensed under the MIT License. See [LICENSE](LICENSE).
+
+Copyright (c) 2026 Edson Barbosa de Souza, Paulo César Pellanda,
+and Ronaldo Moreira Salles.
+
+Third-party datasets and materials remain subject to their respective
+licenses and terms of use. The MIT License does not supersede those
+terms or grant rights over third-party content. The associated
+scientific manuscript is not covered by this software license.

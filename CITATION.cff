@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software or its experimental artifacts in your research, please cite this repository."
+title: "Beyond Inflated F1: Research Artifact for Leakage-Aware Intrusion Detection"
+type: software
+
+authors:
+  - given-names: "Edson Barbosa"
+    family-names: "de Souza"
+    affiliation: "Military Institute of Engineering (IME), Rio de Janeiro, Brazil"
+
+  - given-names: "Paulo César"
+    family-names: "Pellanda"
+    affiliation: "Military Institute of Engineering (IME), Rio de Janeiro, Brazil"
+
+  - given-names: "Ronaldo Moreira"
+    family-names: "Salles"
+    affiliation: "CIICESI, ESTG, Polytechnic of Porto (IPP), Porto, Portugal"
+
+repository-code: "https://github.com/edsonIME/Beyond-Inflated-F1"
+url: "https://github.com/edsonIME/Beyond-Inflated-F1"
+
+abstract: >
+  Research software and experimental artifacts supporting a
+  validity-oriented investigation of data leakage, shortcut
+  learning, evaluation optimism, and distribution shift in
+  machine learning-based intrusion detection for encrypted
+  network traffic. The repository preserves the experimental
+  pipelines, source code, audited results, feature ablations,
+  grouped permutation diagnostics, and reproducibility records.
+
+keywords:
+  - Intrusion detection
+  - Encrypted network traffic
+  - Data leakage
+  - Shortcut learning
+  - Machine learning
+  - Distribution shift
+  - Experimental reproducibility
+
+license: MIT
