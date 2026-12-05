@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its experimental artifacts in your research, please cite this repository."
-title: "Beyond Inflated F1: Research Artifact for Leakage-Aware Intrusion Detection"
+title: "Beyond Reported F1-Scores: Research Artifact for Auditing Data Leakage, Shortcut Reliance, and Evaluation Optimism in Encrypted-Traffic Intrusion Detection"
 type: software
 
 authors:
@@ -26,7 +26,9 @@ abstract: >
   machine learning-based intrusion detection for encrypted
   network traffic. The repository preserves the experimental
   pipelines, source code, audited results, feature ablations,
-  grouped permutation diagnostics, and reproducibility records.
+  grouped permutation diagnostics, post-campaign validity diagnostics,
+  and reproducibility records. The supplementary material is provided
+  separately in PDF format.
 
 keywords:
   - Intrusion detection

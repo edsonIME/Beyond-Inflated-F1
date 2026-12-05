@@ -58,3 +58,30 @@ nohup.out
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Excluded manuscript and LaTeX source files
+*.tex
+*.bib
+*.sty
+*.cls
+*.bst
+*.bbl
+*.dtx
+*.ins
+/paper/
+/manuscript/
+/private/
+
+# Document PDFs: only the approved supplement and experimental figures
+*.pdf
+!/supplementary/supplementary_material.pdf
+!/reporting/figures/fig_*.pdf
+
+# Private editorial files and history backups
+*_PRIVATE*
+*_private*
+Parecer_orientador*
+Guia_Edicao*
+Guia_Parecer*
+*.diff
+*.bundle

@@ -1,10 +1,10 @@
-# Beyond Inflated F1
+# Beyond Reported F1-Scores
 
-Research artifact accompanying a study of protocol leakage, shortcut learning and evaluation optimism in machine-learning intrusion detection for encrypted traffic. This study audits evaluation validity rather than proposing a new detector.
+Research artifact accompanying the study **Beyond Reported F1-Scores: Auditing Data Leakage, Shortcut Reliance, and Evaluation Optimism in Encrypted-Traffic Intrusion Detection**. This study audits evaluation validity rather than proposing a new detector.
 
 **Authors:** Edson Barbosa de Souza, Paulo César Pellanda and Ronaldo Moreira Salles.
 
-**Status:** Private research repository under preparation. The final supplementary document, licensing terms and archived DOI are pending. This README documents the recorded campaigns; an independent end-to-end reproduction has not yet been established.
+**Scope:** Recorded experimental campaigns, post-campaign validity diagnostics, reporting materials and supplementary PDF. An independent end-to-end reproduction has not yet been established. The historical experimental engine is version 3.0.1 and the reporting generator is version 3.0.2-dev; the artifact release identifier is separate.
 
 ## 1. Experimental scope
 
@@ -14,11 +14,13 @@ The main campaign crosses 20 scenarios (including the synthetic control), five c
 |---|---|---:|
 | Main | 20 × 5 × 8 × 30 | 24,000 |
 | S: shortcut-feature ablation | 62 arms × 3 × 5 pipelines × 30 | 27,900 |
-| M: behavioural-feature ablation | 8 arms × 3 × 2 pipelines × 30 | 1,440 |
+| M: behavioral-feature ablation | 8 arms × 3 × 2 pipelines × 30 | 1,440 |
 | P: grouped permutation reliance | 24 configurations × 2 pipelines × 30, plus 6 × 30 | 1,620 |
-| Total | Definitive campaigns, excluding pilot runs | 54,960 |
+| Recurrence-stratified evaluation | 2 benchmarks × 5 families × 30 seeds | 300 |
+| Tree feature-subsampling sensitivity | 3 benchmarks × 2 families × 2 pipelines × 2 learner configurations × 30 seeds | 720 |
+| **Total** | Definitive campaigns, including reference refits and excluding pilot runs | **55,980** |
 
-The P campaign uses five permutations per group, scope and seed; these evaluations do not represent additional model fits. Repetitions are not independent datasets.
+The P campaign uses five permutations per group, scope and seed; these evaluations do not represent additional model fits. The statistical reanalysis covers 7,200 contrasts and adds no model fits. The tree sensitivity campaign includes 360 reference refits and 360 alternative fits. Repetitions and refits are not independent datasets.
 
 Main pipelines: `B`, `B+PREP`, `B+SMOTE`, `B+ROWSPLIT`, `A`, `B+ID`, `A+ID` and `ID-ONLY`. See the historical [main README](reproducibility/main/README_original.md) for their definitions and the frozen experiment source for implementation details. That README describes an earlier project state and should not be mistaken for the final campaign invocation.
 
@@ -29,12 +31,19 @@ Main pipelines: `B`, `B+PREP`, `B+SMOTE`, `B+ROWSPLIT`, `A`, `B+ID`, `A+ID` and 
 - `src/complementary/revised/`: revised scripts, including the expanded block-P executor.
 - `results/main/`: curated main campaign archive (historical archive with `paper/` excluded; all other member contents preserved).
 - `results/complementary/`: frozen complementary archive, including pilot and definitive runs; use `block_S`, `block_M` and `block_P_v2` for the definitive results.
-- `reporting/`: frozen reporting archive and separately accessible reporting scripts. The revised `reporting/scripts/make_paper_tables.py` differs from `src/main/make_paper_tables.py`; preserve both.
-- `reproducibility/`: historical environment, invocation and audit records.
+- `reporting/`: curated reporting archive without generated LaTeX, figure reproduction inputs and separately accessible reporting scripts. The revised `reporting/scripts/make_paper_tables.py` differs from `src/main/make_paper_tables.py`; preserve both.
+- `results/validity_diagnostics/`: statistical reanalysis, recurrence and tree-subsampling records, and follow-up numerical summaries.
+- `src/validity_diagnostics/`: preserved diagnostic and reanalysis scripts.
+- `supplementary/`: supplementary document in PDF format.
+- `reproducibility/`: historical environment, invocation, audit and checksum records.
 - `reproduce_main.py`: a new convenience launcher that replays the recorded argument vectors with a user-defined data root. It is not part of the original experiment code.
 - `requirements-research.txt`: candidate direct research dependencies, not a tested lockfile.
 
-The final supplementary material will be added separately. The curated main archive excludes the historical `paper/` directory (1,014 entries) and retains all 358 other entries byte for byte, including all 100 run tables (24,000 records) and the original audit. The original archive `FINAL_RESULTS_20261202_124936.zip` is retained outside the repository on the campaign VM (SHA-256: `7ea8d21d34bc9f301a48ea6fb0b225c2c04c9334f2482986461e28d8937b4267`). The curated archive has its own checksum and is not the original ZIP. The historical audit describes the original campaign; it is not a new independent reproduction. Before public release, review Git history for the previously committed original archive and other restricted content.
+The curated main archive excludes the historical `paper/` directory (1,014 entries) and retains all 358 other entries byte for byte, including all 100 run tables (24,000 records) and the original audit. The original archive `FINAL_RESULTS_20261202_124936.zip` is retained outside the repository on the campaign VM (SHA-256: `7ea8d21d34bc9f301a48ea6fb0b225c2c04c9334f2482986461e28d8937b4267`). The curated archive has its own checksum and is not the original ZIP. The historical audit describes the original campaign; it is not a new independent reproduction. The distributed reporting derivative retains all 143 non-LaTeX members of the historical reporting archive, including 101 figure PDFs. Its 940 generated LaTeX members are excluded. See [reporting provenance](reporting/REPORTING_ARCHIVE_PROVENANCE.md) for both checksums and the scope of the transformation. The main manuscript and both LaTeX projects are excluded from the distributed artifact. Review reachable history and release assets before public distribution.
+
+## Supplementary material
+
+[Download the supplementary material (PDF)](supplementary/supplementary_material.pdf). It contains the detailed methodological specifications, numerical tables, validity diagnostics and limitations. The manuscript PDF and LaTeX sources are not distributed.
 
 ## 3. Verify the distributed archives
 
@@ -49,8 +58,8 @@ import zipfile
 archives = {
     'results/main/FINAL_RESULTS_20261202_124936_NO_PAPER.zip':
         'c1898d2a458619a67363e7eaa0c2bf7e4563e1ef35d6af2201340d35c0fbcc1c',
-    'reporting/FINAL_REPORTING_20261202_141548.zip':
-        '95eda4c68be1f4b8ce1dfadf309f0662c6de3048fc39a6b80f772e9ba3a3e681',
+    'reporting/FINAL_REPORTING_20261202_141548_NO_LATEX.zip':
+        '1c12183b9ecc493f9e05bef83baf857a7195753556b6ba558a840ad94908f5f2',
     'results/complementary/COMPLEMENTARY_FINAL_20261203_180348.zip':
         '0607ca738a3c3dac309674a917f4ad8a5719a2dc2e4f99e2137ed643a31d76ac',
 }
@@ -64,6 +73,14 @@ for name, expected in archives.items():
             raise RuntimeError(f'ZIP integrity failure: {path}')
     print(f'PASS: {path}')
 ```
+
+The additional diagnostic archives, scripts, figure inputs and supplementary PDF are covered by [SHA256SUMS_VALIDITY.txt](reproducibility/SHA256SUMS_VALIDITY.txt). From the repository root, run:
+
+```bash
+sha256sum -c reproducibility/SHA256SUMS_VALIDITY.txt
+```
+
+These integrity checks do not establish an independent reproduction.
 
 ## 4. Environment and data acquisition
 
@@ -122,11 +139,23 @@ Block P measures fitted-model reliance, not the effect of training a new model a
 
 ## 7. Reporting without retraining
 
-The archived results and reporting diagnostics allow inspection without executing the training campaigns. Extract the archives into separate scratch directories, not over the repository or existing campaign. The revised table generator accepts `--results`, `--out`, `--diagnostics` and `--holm-scope`. For the main cross-grid reporting, point `--results` to the extracted main archive's `results/` and `--diagnostics` to the reporting archive's `diagnostics/`; use `--holm-scope benchmark` and a new output directory. Keep the historical and revised reporting implementations distinct. The additional JISA complementary-table generator and final supplementary LaTeX will be added after review.
+The archived results and reporting diagnostics allow inspection without executing the training campaigns. Extract the archives into separate scratch directories, not over the repository or existing campaign. The revised table generator accepts `--results`, `--out`, `--diagnostics` and `--holm-scope`. For the main cross-grid reporting, point `--results` to the extracted main archive's `results/` and `--diagnostics` to the reporting archive's `diagnostics/`; use `--holm-scope benchmark` and a new output directory. Keep the historical and revised reporting implementations distinct. The reporting generator can recreate generated tables locally; those LaTeX outputs should remain outside the distributed repository. The historical `--holm-scope benchmark` reporting invocation is retained for provenance, not as a substitute for the corrected-Holm inference reported in the study.
 
-## 8. Provenance and limitations
+## 8. Post-campaign validity diagnostics
 
-The original three definitive archive SHA-256 hashes were checked on the campaign VM. The curated main archive has a new SHA-256; its retained members were compared byte for byte with the original archive. Seven main scripts matched the recorded historical hashes and committed Git bytes. Ten complementary scripts matched the definitive archive and committed bytes; four recorded block-P script hashes also matched. These checks establish byte-level provenance for the inspected artifacts, not independent reproducibility or absence of all sensitive information. The historical README is preserved separately, unchanged. A public release requires review of archive contents, historical logs, paths, data redistribution rights, institutional approval and Git history. No software license or DOI is asserted at this stage.
+See [diagnostic records and reproduction instructions](results/validity_diagnostics/README.md), [scripts](src/validity_diagnostics/) and [figure reproduction](reporting/figure_reproduction/). The 7,200 archived contrasts support the corrected statistical inference and prevalence sensitivity analyses; the follow-up records include dependence sensitivity. The recurrence-stratified evaluation covers two benchmarks; the tree-subsampling diagnostic covers three. These are exploratory post-campaign diagnostics. The original and alternative refits are identified in their archived plans and records. No comparison with training without SMOTE or independently collected deployment traffic is claimed.
+
+Regenerate the two final overview figures from the archived CSVs without fitting models:
+
+```bash
+python reporting/figure_reproduction/regenerate_figures.py \
+  --data-dir reporting/figure_reproduction \
+  --out /path/to/new/figures
+```
+
+## 9. Provenance and limitations
+
+The original three definitive archive SHA-256 hashes were checked on the campaign VM. The curated main archive has a new SHA-256; its retained members were compared byte for byte with the original archive. Seven main scripts matched the recorded historical hashes and committed Git bytes. Ten complementary scripts matched the definitive archive and committed bytes; four recorded block-P script hashes also matched. These checks establish byte-level provenance for the inspected artifacts, not independent reproducibility or absence of all sensitive information. The historical README is preserved separately, unchanged. A public release requires review of archive contents, historical logs, paths, data redistribution rights, institutional approval and Git history. The software license is stated below. Identify the exact artifact version by its release tag and commit when citing a finalized release. No artifact DOI is asserted.
 
 ## License
 
@@ -139,4 +168,4 @@ and Ronaldo Moreira Salles.
 Third-party datasets and materials remain subject to their respective
 licenses and terms of use. The MIT License does not supersede those
 terms or grant rights over third-party content. The associated
-scientific manuscript is not covered by this software license.
+scientific manuscript and supplementary PDF are not covered by this software license.
