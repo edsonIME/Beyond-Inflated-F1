@@ -1,6 +1,8 @@
-# Beyond Reported F1-Scores
+# Evaluation Validity in Encrypted-Traffic Intrusion Detection
 
-Research artifact accompanying the study **Beyond Reported F1-Scores: Auditing Data Leakage, Shortcut Reliance, and Evaluation Optimism in Encrypted-Traffic Intrusion Detection**. This study audits evaluation validity rather than proposing a new detector.
+Research artifact supporting a systematic investigation of data leakage, shortcut reliance, evaluation optimism, and distribution shift in encrypted-traffic intrusion detection. This research audits evaluation validity rather than proposing a new detector.
+
+The research artifact is maintained independently of the title, publication venue, and editorial status of the associated manuscript. Artifact releases identify specific archived versions of the experimental software, results, and reproducibility materials.
 
 **Authors:** Edson Barbosa de Souza, Paulo César Pellanda and Ronaldo Moreira Salles.
 
@@ -43,7 +45,11 @@ The curated main archive excludes the historical `paper/` directory (1,014 entri
 
 ## Supplementary material
 
-[Download the supplementary material (PDF)](supplementary/supplementary_material.pdf). It contains the detailed methodological specifications, numerical tables, validity diagnostics and limitations. The manuscript PDF and LaTeX sources are not distributed.
+[Download the archived supplementary material (PDF)](supplementary/supplementary_material.pdf). It contains the detailed methodological specifications, numerical tables, validity diagnostics and limitations.
+
+The archived supplementary document retains the manuscript title used at the time of the artifact release. Subsequent changes to the manuscript title or publication venue do not invalidate the archived experimental records.
+
+The current manuscript-specific supplementary material accompanies the corresponding journal submission. The main manuscript PDF and LaTeX sources are not distributed.
 
 ## 3. Verify the distributed archives
 

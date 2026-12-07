@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its experimental artifacts in your research, please cite this repository."
-title: "Beyond Reported F1-Scores: Research Artifact for Auditing Data Leakage, Shortcut Reliance, and Evaluation Optimism in Encrypted-Traffic Intrusion Detection"
+title: "Evaluation Validity in Encrypted-Traffic Intrusion Detection: Research Artifact"
 type: software
 
 authors:
