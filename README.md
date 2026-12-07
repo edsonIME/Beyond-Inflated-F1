@@ -45,7 +45,11 @@ The curated main archive excludes the historical `paper/` directory (1,014 entri
 
 ## Supplementary material
 
-[Download the supplementary material (PDF)](supplementary/supplementary_material.pdf). It contains the detailed methodological specifications, numerical tables, validity diagnostics and limitations. The manuscript PDF and LaTeX sources are not distributed.
+[Download the archived supplementary material (PDF)](supplementary/supplementary_material.pdf). It contains the detailed methodological specifications, numerical tables, validity diagnostics and limitations.
+
+The archived supplementary document retains the manuscript title used at the time of the artifact release. Subsequent changes to the manuscript title or publication venue do not invalidate the archived experimental records.
+
+The current manuscript-specific supplementary material accompanies the corresponding journal submission. The main manuscript PDF and LaTeX sources are not distributed.
 
 ## 3. Verify the distributed archives
 
