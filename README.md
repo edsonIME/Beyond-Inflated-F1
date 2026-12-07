@@ -1,6 +1,8 @@
-# Beyond Reported F1-Scores
+# Evaluation Validity in Encrypted-Traffic Intrusion Detection
 
-Research artifact accompanying the study **Beyond Reported F1-Scores: Auditing Data Leakage, Shortcut Reliance, and Evaluation Optimism in Encrypted-Traffic Intrusion Detection**. This study audits evaluation validity rather than proposing a new detector.
+Research artifact supporting a systematic investigation of data leakage, shortcut reliance, evaluation optimism, and distribution shift in encrypted-traffic intrusion detection. This research audits evaluation validity rather than proposing a new detector.
+
+The research artifact is maintained independently of the title, publication venue, and editorial status of the associated manuscript. Artifact releases identify specific archived versions of the experimental software, results, and reproducibility materials.
 
 **Authors:** Edson Barbosa de Souza, Paulo César Pellanda and Ronaldo Moreira Salles.
 
